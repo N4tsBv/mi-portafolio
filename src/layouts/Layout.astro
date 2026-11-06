@@ -3,18 +3,20 @@ import "../styles/global.css";
 import { publicUrl } from "../lib/publicUrl";
 
 interface Props {
+  lang?: "en" | "es";
   title?: string;
   description?: string;
 }
 
 const {
-  title = "Nataly Bernal · Portafolio",
-  description = "CV y portafolio de Nataly Bernal.",
+  lang = "en",
+  title = "Nataly Bernal · Portfolio",
+  description = "CV and portfolio of Nataly Bernal.",
 } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />

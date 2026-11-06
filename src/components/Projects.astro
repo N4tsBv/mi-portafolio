@@ -1,58 +1,26 @@
 ---
 import { publicUrl } from "../lib/publicUrl";
+import { useTranslations, type Lang } from "../i18n/ui";
 
-const filters = [
-  { id: "all", label: "Todos" },
-  { id: "uiux", label: "UI/UX" },
-  { id: "web", label: "Web Design" },
-  { id: "graphic", label: "Graphic Design" },
-];
+interface Props {
+  lang: Lang;
+}
 
-const projects = [
-  {
-    title: "Binkz App — UX/UI",
-    badge: "UI/UX & Web Design",
-    image: publicUrl("/proyectos/binkz.jpg"),
-    href: "https://www.behance.net/gallery/254703017/Binkz-App-UXUI-Case-Study?platform=direct",
-    categories: "uiux web",
-    text: "Diseño de interfaz y caso de estudio UX/UI para la plataforma de gestión de impresión 3D. Desarrollo de arquitectura de información, flujos de usuario, wireframing y prototipado.",
-  },
-  {
-    title: "Housing Campaign — Creative Direction",
-    badge: "Graphic & Web Design",
-    image: publicUrl("/proyectos/housing.jpg"),
-    href: "https://www.behance.net/gallery/245494793/Housing-Campaign-Interactive-Portfolio?platform=direct",
-    categories: "graphic web",
-    text: "Concepto creativo, definición de la línea gráfica, producción multicanal de piezas visuales y landing page interactiva.",
-  },
-  {
-    title: "FAQ Landing Page — Web Design & Layout",
-    badge: "UX/UI",
-    image: publicUrl("/proyectos/faq.jpg"),
-    href: "https://www.behance.net/gallery/243408183/FAQ-Landing-Page?platform=direct",
-    categories: "uiux web",
-    text: "Diseño y maquetación de landing page optimizada para sección de preguntas frecuentes (FAQ).",
-  },
-  {
-    title: "Diseño Gráfico y Web",
-    badge: "Graphic Design",
-    image: publicUrl("/proyectos/grafico.jpg"),
-    href: "https://www.behance.net/gallery/206982023/Diseno-grafico-y-web-inmobiliarias",
-    categories: "graphic web",
-    text: "Desarrollo integral de piezas gráficas, edición de video y maquetación web para campañas digitales enfocadas en proyectos del sector inmobiliario.",
-  },
-];
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const filters = t.projects.filters;
+const projects = t.projects.items;
 ---
 
 <section id="proyectos" class="projects scroll-mt-24">
   <div class="projects-inner" data-projects>
     <div class="projects-head">
       <div>
-        <p class="projects-kicker">Portafolio</p>
-        <h2 class="section-title">Proyectos</h2>
+        <p class="projects-kicker">{t.projects.kicker}</p>
+        <h2 class="section-title">{t.projects.title}</h2>
       </div>
 
-      <div class="project-filters" role="tablist" aria-label="Filtrar proyectos">
+      <div class="project-filters" role="tablist" aria-label={t.projects.filterLabel}>
         {
           filters.map((filter, index) => (
             <button
@@ -69,10 +37,10 @@ const projects = [
     </div>
 
     <div class="projects-viewport">
-      <button type="button" class="project-arrow project-arrow--prev" data-project-prev aria-label="Anterior">
+      <button type="button" class="project-arrow project-arrow--prev" data-project-prev aria-label={t.projects.previous}>
         <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
       </button>
-      <button type="button" class="project-arrow project-arrow--next" data-project-next aria-label="Siguiente">
+      <button type="button" class="project-arrow project-arrow--next" data-project-next aria-label={t.projects.next}>
         <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
       </button>
       <div class="projects-track" data-project-track>
@@ -80,14 +48,14 @@ const projects = [
           projects.map((project) => (
             <article class="project-card" data-project-card data-categories={project.categories}>
               <div class="project-media">
-                <img class="project-image" src={project.image} alt={project.title} />
+                <img class="project-image" src={publicUrl(project.image)} alt={project.title} />
                 <span class="project-badge">{project.badge}</span>
               </div>
               <div class="project-body">
                 <h3 class="project-title">{project.title}</h3>
                 <p class="project-copy">{project.text}</p>
                 <a class="project-link" href={project.href} target="_blank" rel="noreferrer">
-                  Ver Proyecto
+                  {t.projects.view}
                   <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
                 </a>
               </div>
@@ -97,13 +65,12 @@ const projects = [
 
         <article class="project-card project-card--more" data-project-card data-categories="all">
           <div class="project-more">
-            <h3 class="project-title">Explorar más proyectos</h3>
+            <h3 class="project-title">{t.projects.moreTitle}</h3>
             <p class="project-copy">
-              Ver más casos de estudio, piezas de diseño gráfico, proyectos web y contenido
-              audiovisual en mi portafolio completo de Behance.
+              {t.projects.moreText}
             </p>
             <a class="project-link" href="https://www.behance.net/n4ts" target="_blank" rel="noreferrer">
-              Ver Behance
+              {t.projects.moreLink}
               <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
             </a>
           </div>

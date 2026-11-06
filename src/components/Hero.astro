@@ -1,5 +1,13 @@
 ---
 import { publicUrl } from "../lib/publicUrl";
+import { useTranslations, type Lang } from "../i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
 ---
 
 <section id="inicio" class="hero scroll-mt-12">
@@ -10,16 +18,16 @@ import { publicUrl } from "../lib/publicUrl";
         Web &amp; <span class="hero-role-accent">UX/UI Designer</span>
       </p>
       <p class="hero-text">
-       Diseño UX/UI de interfaces en Figma, creación de recursos gráficos, maquetación front-end de sitios web y landing pages con HTML, CSS y Tailwind CSS, integrando herramientas de IA para un flujo de trabajo moderno y eficiente.
+        {t.hero.text}
       </p>
 
       <div class="hero-actions">
         <a href="#proyectos" class="btn-projects">
-          Ver Proyectos
+          {t.hero.projects}
           <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
         </a>
         <a href="https://wa.me/573017160229" class="btn-talk" target="_blank" rel="noreferrer">
-          Hablemos
+          {t.hero.talk}
           <i class="fa-regular fa-comment" aria-hidden="true"></i>
         </a>
       </div>
@@ -29,7 +37,7 @@ import { publicUrl } from "../lib/publicUrl";
       <div class="hero-frame">
         <img
           src={publicUrl("/profile.jpg")}
-          alt="Nataly Bernal, web designer y UX/UI designer"
+          alt={t.hero.alt}
           class="hero-image"
         />
       </div>
@@ -38,7 +46,7 @@ import { publicUrl } from "../lib/publicUrl";
         <span class="experience-icon" aria-hidden="true">
           <i class="fa-solid fa-bullseye"></i>
         </span>
-        +5 años de experiencia
+        {t.hero.badge}
       </p>
     </div>
   </div>

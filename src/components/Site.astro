@@ -1,0 +1,33 @@
+---
+import type { Lang } from "../i18n/ui";
+import { useTranslations } from "../i18n/ui";
+import Layout from "../layouts/Layout.astro";
+import Header from "./Header.astro";
+import Hero from "./Hero.astro";
+import Profile from "./Profile.astro";
+import Skills from "./Skills.astro";
+import Experience from "./Experience.astro";
+import Projects from "./Projects.astro";
+import Contact from "./Contact.astro";
+import Footer from "./Footer.astro";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<Layout lang={lang} title={t.meta.title} description={t.meta.description}>
+  <Header lang={lang} />
+  <main>
+    <Hero lang={lang} />
+    <Profile lang={lang} />
+    <Skills lang={lang} />
+    <Experience lang={lang} />
+    <Projects lang={lang} />
+    <Contact lang={lang} />
+  </main>
+  <Footer lang={lang} />
+</Layout>
