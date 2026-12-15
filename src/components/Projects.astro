@@ -1,6 +1,6 @@
 ---
-import { publicUrl } from "../lib/publicUrl";
 import { useTranslations, type Lang } from "../i18n/ui";
+import { loadProjects } from "../lib/projects";
 
 interface Props {
   lang: Lang;
@@ -9,7 +9,7 @@ interface Props {
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 const filters = t.projects.filters;
-const projects = t.projects.items;
+const projects = loadProjects(lang);
 ---
 
 <section id="proyectos" class="projects scroll-mt-24">
@@ -48,7 +48,7 @@ const projects = t.projects.items;
           projects.map((project) => (
             <article class="project-card" data-project-card data-categories={project.categories}>
               <div class="project-media">
-                <img class="project-image" src={publicUrl(project.image)} alt={project.title} />
+                <img class="project-image" src={project.image} alt={project.title} />
                 <span class="project-badge">{project.badge}</span>
               </div>
               <div class="project-body">
